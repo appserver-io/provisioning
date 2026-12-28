@@ -233,5 +233,5 @@ interface ProvisioningServiceInterface extends ServiceInterface
      *
      * @return \AppserverIo\Properties\Properties The system properties
      */
-    public function getSystemProperties(ContainerConfigurationInterface $containerNode = null, ApplicationInterface $application = null);
+    public function getSystemProperties(?ContainerConfigurationInterface $containerNode = null, ?ApplicationInterface $application = null);
 }
