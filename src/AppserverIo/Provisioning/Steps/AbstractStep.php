@@ -424,7 +424,7 @@ abstract class AbstractStep extends \Thread implements StepInterface
 
                 // don't retry, because step has been successful
                 $retry = false;
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // raise the retry count
                 $retryCount++;
                 // query whether or not we've reached the maximum retry count

@@ -29,7 +29,7 @@ namespace AppserverIo\Provisioning\Api\Node;
  * @link      https://github.com/appserver-io/provisioning
  * @link      http://www.appserver.io
  */
-class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
+class AbstractArgsNodeTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,9 +43,9 @@ class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
      * Initializes an instance of the abstract class we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->abstractArgsNode = $this->getMockForAbstractClass('AppserverIo\Provisioning\Api\Node\AbstractArgsNode');
     }
@@ -79,7 +79,7 @@ class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
     {
 
         // create an mock arg node
-        $mockArgNode = $this->getMock('AppserverIo\Provisioning\Api\Node\ArgNode');
+        $mockArgNode = $this->getMockBuilder('AppserverIo\Provisioning\Api\Node\ArgNode')->getMock();
 
         // attach the arg node
         $this->abstractArgsNode->attachArg($mockArgNode);
@@ -100,7 +100,7 @@ class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
         for ($i = 0; $i < $counter = 100; $i++) {
 
             // create an mock arg node
-            $mockArgNode = $this->getMock('AppserverIo\Provisioning\Api\Node\ArgNode');
+            $mockArgNode = $this->getMockBuilder('AppserverIo\Provisioning\Api\Node\ArgNode')->getMock();
 
             // attach the arg node
             $this->abstractArgsNode->attachArg($mockArgNode);
@@ -119,7 +119,7 @@ class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
     {
 
         // create an mock arg node
-        $mockArgNode = $this->getMock('AppserverIo\Provisioning\Api\Node\ArgNode', array('getName', 'castToType'));
+        $mockArgNode = $this->getMockBuilder('AppserverIo\Provisioning\Api\Node\ArgNode')->onlyMethods(array('getName', 'castToType'))->getMock();
         $mockArgNode->expects($this->once())
             ->method('getName')
             ->will($this->returnValue($name = 'test'));
@@ -143,7 +143,7 @@ class AppstractArgsNodeTest extends \PHPUnit_Framework_TestCase
     {
 
         // create an mock arg node
-        $mockArgNode = $this->getMock('AppserverIo\Provisioning\Api\Node\ArgNode', array('getName', 'castToType'));
+        $mockArgNode = $this->getMockBuilder('AppserverIo\Provisioning\Api\Node\ArgNode')->onlyMethods(array('getName', 'castToType'))->getMock();
         $mockArgNode->expects($this->once())
             ->method('getName')
             ->will($this->returnValue($name = 'test'));

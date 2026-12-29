@@ -175,7 +175,7 @@ class StandardProvisioner extends AbstractProvisioner
                 // execute the step finally
                 $step->start(PTHREADS_INHERIT_NONE|PTHREADS_INHERIT_CONSTANTS);
                 $step->join();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->getInitialContext()->getSystemLogger()->error($e->__toString());
             }
         }
